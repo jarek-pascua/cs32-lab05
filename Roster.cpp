@@ -71,18 +71,20 @@ void Roster::addStudentsFromStream(std::istream &is) {
 }
 
 int Roster::getNumStudents() const { 
-  return -999; // stub
+  return numStudents; // stub
 }
 
 Student Roster::getStudentAt(int index) const { 
-  return Student(-999,"Stubbi","Stubsdottir"); 
+  return *students[index];
 }
 
 std::string Roster::toString() const {
   std::string result = "{\n";
   
-  result += "STUB!!!!";   // @@@ RESTORE THIS 
-
+  for(int i = 0; i < numStudents - 1; i++) {
+      result += students[i]->toString() + ",\n";
+  }
+  result += students[numStudents-1]->toString() + "\n";
   result += "}\n";
   return result;
 
@@ -90,20 +92,33 @@ std::string Roster::toString() const {
 
 void Roster::sortByPerm() {
   // SELECTION SORT
-  // stub does nothing
+  // stub does nothinga
+  for(int i = numStudents - 1; i > 1; --i) {
+      sortByPermHelper(i);
+  }
 }
 
 int Roster::indexOfMaxPermAmongFirstKStudents(int k) const {
-  return 0; // STUB
+  int max =  students[0]->getPerm(); 
+  int ind = 0;
+  for(int i = 1; i < k; i++) {
+      if(students[i]->getPerm() > max) {
+          max = students[i]->getPerm();
+          ind = i;
+      }
+  }
+  return ind;
 }
 
 void Roster::sortByPermHelper(int k) {
   // swaps max perm from [0..k-1] with elem [k-1]
-
-
+  if(k <= 0 || k > numStudents) return;
   int im = indexOfMaxPermAmongFirstKStudents(k);
 
   // now swap the pointers between index im and index k-1
+  if(im >= 0 && im != k - 1) {
+      std::swap(students[im], students[k-1]);
+  }
 
   // THIS IS STILL A STUB !!!
   
